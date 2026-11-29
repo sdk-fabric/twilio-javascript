@@ -13,14 +13,14 @@ import {MediaCollection} from "./MediaCollection";
 
 export class MediaTag extends TagAbstract {
     /**
-     * Delete the Media resource. Pass the Media SID with the `.json` suffix.
+     * Delete the Media resource.
      *
      * @returns {Promise<void>}
      * @throws {ErrorException}
      * @throws {ClientException}
      */
     public async delete(accountSid: string, messageSid: string, sid: string): Promise<void> {
-        const url = this.parser.url('/Accounts/:accountSid/Messages/:messageSid/Media/:sid', {
+        const url = this.parser.url('/Accounts/:accountSid/Messages/:messageSid/Media/:sid.json', {
             'accountSid': accountSid,
             'messageSid': messageSid,
             'sid': sid,
@@ -48,14 +48,14 @@ export class MediaTag extends TagAbstract {
         throw new UnknownStatusCodeException('The server returned an unknown status code: ' + statusCode);
     }
     /**
-     * Fetch a single Media resource associated with a specific Message resource. Pass the Media SID with the `.json` suffix, e.g. `MExxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.json`.
+     * Fetch a single Media resource associated with a specific Message resource.
      *
      * @returns {Promise<Media>}
      * @throws {ErrorException}
      * @throws {ClientException}
      */
     public async get(accountSid: string, messageSid: string, sid: string): Promise<Media> {
-        const url = this.parser.url('/Accounts/:accountSid/Messages/:messageSid/Media/:sid', {
+        const url = this.parser.url('/Accounts/:accountSid/Messages/:messageSid/Media/:sid.json', {
             'accountSid': accountSid,
             'messageSid': messageSid,
             'sid': sid,

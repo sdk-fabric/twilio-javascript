@@ -49,14 +49,14 @@ export class MessagesTag extends TagAbstract {
         throw new UnknownStatusCodeException('The server returned an unknown status code: ' + statusCode);
     }
     /**
-     * Deletes a Message resource from your account. Pass the Message SID with the `.json` suffix.
+     * Deletes a Message resource from your account.
      *
      * @returns {Promise<void>}
      * @throws {ErrorException}
      * @throws {ClientException}
      */
     public async delete(accountSid: string, sid: string): Promise<void> {
-        const url = this.parser.url('/Accounts/:accountSid/Messages/:sid', {
+        const url = this.parser.url('/Accounts/:accountSid/Messages/:sid.json', {
             'accountSid': accountSid,
             'sid': sid,
         });
@@ -83,14 +83,14 @@ export class MessagesTag extends TagAbstract {
         throw new UnknownStatusCodeException('The server returned an unknown status code: ' + statusCode);
     }
     /**
-     * Fetch a specific Message. Pass the Message SID with the `.json` suffix, e.g. `SMxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.json`.
+     * Fetch a specific Message.
      *
      * @returns {Promise<Message>}
      * @throws {ErrorException}
      * @throws {ClientException}
      */
     public async get(accountSid: string, sid: string): Promise<Message> {
-        const url = this.parser.url('/Accounts/:accountSid/Messages/:sid', {
+        const url = this.parser.url('/Accounts/:accountSid/Messages/:sid.json', {
             'accountSid': accountSid,
             'sid': sid,
         });
@@ -158,14 +158,14 @@ export class MessagesTag extends TagAbstract {
         throw new UnknownStatusCodeException('The server returned an unknown status code: ' + statusCode);
     }
     /**
-     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages). Pass the Message SID with the `.json` suffix. Form fields (application/x-www-form-urlencoded): Body (the new body; set to an empty string to redact the text content), Status (`canceled` to cancel a scheduled message).
+     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages). Form fields (application/x-www-form-urlencoded): Body (the new body; set to an empty string to redact the text content), Status (`canceled` to cancel a scheduled message).
      *
      * @returns {Promise<Message>}
      * @throws {ErrorException}
      * @throws {ClientException}
      */
     public async update(accountSid: string, sid: string, payload: URLSearchParams): Promise<Message> {
-        const url = this.parser.url('/Accounts/:accountSid/Messages/:sid', {
+        const url = this.parser.url('/Accounts/:accountSid/Messages/:sid.json', {
             'accountSid': accountSid,
             'sid': sid,
         });
