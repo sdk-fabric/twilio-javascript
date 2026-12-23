@@ -3,11 +3,7 @@
  * {@link https://sdkgen.app}
  */
 
-import {ClientAbstract, CredentialsInterface, TokenStoreInterface, HttpRequest} from "sdkgen-client"
-import {HttpBasic} from "sdkgen-client"
-import {Anonymous} from "sdkgen-client"
-import {ClientException, UnknownStatusCodeException} from "sdkgen-client";
-
+import {ClientAbstract, HttpBasic, Anonymous} from "sdkgen-client";
 import {MediaTag} from "./MediaTag";
 import {MessagesTag} from "./MessagesTag";
 

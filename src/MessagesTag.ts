@@ -3,13 +3,12 @@
  * {@link https://sdkgen.app}
  */
 
-import {TagAbstract, HttpRequest} from "sdkgen-client"
-import {ClientException, UnknownStatusCodeException} from "sdkgen-client";
-
-import {Error} from "./Error";
+import {TagAbstract, UnknownStatusCodeException} from "sdkgen-client";
+import type {HttpRequest} from "sdkgen-client";
+import type {Error} from "./Error";
 import {ErrorException} from "./ErrorException";
-import {Message} from "./Message";
-import {MessageCollection} from "./MessageCollection";
+import type {Message} from "./Message";
+import type {MessageCollection} from "./MessageCollection";
 
 export class MessagesTag extends TagAbstract {
     /**
@@ -73,6 +72,7 @@ export class MessagesTag extends TagAbstract {
 
         const response = await this.httpClient.request(request);
         if (response.ok) {
+            return;
         }
 
         const statusCode = response.status;

@@ -3,13 +3,12 @@
  * {@link https://sdkgen.app}
  */
 
-import {TagAbstract, HttpRequest} from "sdkgen-client"
-import {ClientException, UnknownStatusCodeException} from "sdkgen-client";
-
-import {Error} from "./Error";
+import {TagAbstract, UnknownStatusCodeException} from "sdkgen-client";
+import type {HttpRequest} from "sdkgen-client";
+import type {Error} from "./Error";
 import {ErrorException} from "./ErrorException";
-import {Media} from "./Media";
-import {MediaCollection} from "./MediaCollection";
+import type {Media} from "./Media";
+import type {MediaCollection} from "./MediaCollection";
 
 export class MediaTag extends TagAbstract {
     /**
@@ -38,6 +37,7 @@ export class MediaTag extends TagAbstract {
 
         const response = await this.httpClient.request(request);
         if (response.ok) {
+            return;
         }
 
         const statusCode = response.status;

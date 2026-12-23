@@ -3,14 +3,16 @@
  * {@link https://sdkgen.app}
  */
 
-import {KnownStatusCodeException} from "sdkgen-client"
-
-import {Error} from "./Error";
+import {KnownStatusCodeException} from "sdkgen-client";
+import type {Error} from "./Error";
 
 export class ErrorException extends KnownStatusCodeException {
 
-    public constructor(private payload: Error) {
+    private payload: Error;
+
+    public constructor(payload: Error) {
         super('The server returned an error');
+        this.payload = payload;
     }
 
     public getPayload(): Error {
